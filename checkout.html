@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout – Shivam Laptop Center</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">⚡</span><span>Shivam<b>Laptop</b>Center</span></a>
+    <div class="nav-actions">
+      <a href="cart.html" class="icon-btn cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero small-hero"><h1>Checkout</h1></div>
+
+<section class="checkout-layout section">
+  <div class="checkout-form-wrap">
+    <h2>Shipping Details</h2>
+    <form id="checkoutForm" onsubmit="placeOrder(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name*</label>
+          <input type="text" placeholder="Rahul" required/>
+        </div>
+        <div class="form-group">
+          <label>Last Name*</label>
+          <input type="text" placeholder="Sharma" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address*</label>
+        <input type="email" placeholder="rahul@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number*</label>
+        <input type="tel" placeholder="+91 98765 43210" required/>
+      </div>
+      <div class="form-group">
+        <label>Address*</label>
+        <input type="text" placeholder="House No., Street Name" required/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City*</label>
+          <input type="text" placeholder="Kharar" required/>
+        </div>
+        <div class="form-group">
+          <label>PIN Code*</label>
+          <input type="text" placeholder="140301" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>State*</label>
+        <select required>
+          <option value="">Select State</option>
+          <option>Punjab</option><option>Delhi</option><option>Maharashtra</option>
+          <option>Karnataka</option><option>Tamil Nadu</option><option>Uttar Pradesh</option>
+          <option>Rajasthan</option><option>Gujarat</option>
+        </select>
+      </div>
+
+      <h2 style="margin-top:2rem;">Payment Method</h2>
+      <div class="payment-options">
+        <label class="pay-opt"><input type="radio" name="payment" value="upi" checked/> 📱 UPI / QR</label>
+        <label class="pay-opt"><input type="radio" name="payment" value="card"/> 💳 Credit / Debit Card</label>
+        <label class="pay-opt"><input type="radio" name="payment" value="netbanking"/> 🏦 Net Banking</label>
+        <label class="pay-opt"><input type="radio" name="payment" value="emi"/> 💰 No-cost EMI</label>
+        <label class="pay-opt"><input type="radio" name="payment" value="cod"/> 🏠 Cash on Delivery</label>
+      </div>
+
+      <button type="submit" class="btn-primary full-btn" style="margin-top:1.5rem;font-size:1.1rem;">
+        Place Order →
+      </button>
+    </form>
+  </div>
+
+  <div class="order-summary-box">
+    <h2>Order Summary</h2>
+    <div id="checkoutItems"></div>
+    <div class="summary-totals" id="checkoutTotals"></div>
+  </div>
+</section>
+
+<!-- Order Success Modal -->
+<div class="modal-overlay" id="orderModal" style="display:none">
+  <div class="modal-box">
+    <div style="font-size:3rem">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Thank you for shopping at Shivam Laptop Center.<br/>Your order has been confirmed.</p>
+    <p id="orderNum" style="font-size:1.2rem;font-weight:700;color:var(--accent)"></p>
+    <a href="index.html" class="btn-primary" style="margin-top:1rem;display:inline-block">Back to Home</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="padding:2rem 1rem;">
+    <p>© 2026 Shivam Laptop Center. All rights reserved.</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>renderCheckout();</script>
+</body>
+</html>

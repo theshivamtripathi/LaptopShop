@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shivam Laptop Center – Premium Laptops Online</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== HEADER / NAVBAR ===== -->
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">⚡</span>
+      <span>Shivam<b>Laptop</b>Center</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="search.html" class="icon-btn" title="Search">🔍</a>
+      <a href="wishlist.html" class="icon-btn" title="Wishlist">♡</a>
+      <a href="cart.html" class="icon-btn cart-btn" title="Cart">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="login.html" class="btn-login">Sign In</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">Cart 🛒</a>
+    <a href="login.html">Sign In</a>
+  </div>
+</header>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <div class="hero-bg-anim"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Best Prices in Town</div>
+    <h1>Power Your<br/><span class="gradient-text">Digital World</span></h1>
+    <p>Premium laptops for professionals, gamers & creators. EMI available. Free shipping across India.</p>
+    <div class="hero-btns">
+      <a href="products.html" class="btn-primary">Shop Now</a>
+      <a href="about.html" class="btn-outline">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>2000+</strong><span>Laptops Sold</span></div>
+      <div><strong>50+</strong><span>Brands</span></div>
+      <div><strong>4.9★</strong><span>Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-img-glow"></div>
+    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700&q=80" alt="Hero Laptop"/>
+  </div>
+</section>
+
+<!-- ===== MARQUEE BRANDS ===== -->
+<div class="brands-bar">
+  <div class="brands-track">
+    <span>Dell</span><span>HP</span><span>Lenovo</span><span>Apple</span><span>Asus</span><span>Acer</span><span>MSI</span><span>Razer</span>
+    <span>Dell</span><span>HP</span><span>Lenovo</span><span>Apple</span><span>Asus</span><span>Acer</span><span>MSI</span><span>Razer</span>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section categories-section">
+  <div class="section-header">
+    <h2>Shop by Category</h2>
+    <p>Find the perfect machine for your needs</p>
+  </div>
+  <div class="categories-grid">
+    <a href="products.html?cat=gaming" class="cat-card cat-gaming">
+      <div class="cat-icon">🎮</div>
+      <h3>Gaming</h3>
+      <p>High-performance rigs</p>
+    </a>
+    <a href="products.html?cat=business" class="cat-card cat-business">
+      <div class="cat-icon">💼</div>
+      <h3>Business</h3>
+      <p>Slim & powerful</p>
+    </a>
+    <a href="products.html?cat=student" class="cat-card cat-student">
+      <div class="cat-icon">🎓</div>
+      <h3>Student</h3>
+      <p>Budget-friendly picks</p>
+    </a>
+    <a href="products.html?cat=creator" class="cat-card cat-creator">
+      <div class="cat-icon">🎨</div>
+      <h3>Creator</h3>
+      <p>For design & video</p>
+    </a>
+  </div>
+</section>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="section products-section" id="featured">
+  <div class="section-header">
+    <h2>Featured Laptops</h2>
+    <a href="products.html" class="view-all">View All →</a>
+  </div>
+  <div class="products-grid" id="featuredGrid">
+    <!-- Injected by script.js -->
+  </div>
+</section>
+
+<!-- ===== OFFERS BANNER ===== -->
+<section class="offers-banner">
+  <div class="offer-card offer-emi">
+    <div class="offer-icon">💳</div>
+    <h3>0% EMI Available</h3>
+    <p>No-cost EMI on all orders above ₹30,000 for up to 12 months.</p>
+  </div>
+  <div class="offer-card offer-deal">
+    <div class="offer-icon">🔥</div>
+    <h3>Weekend Deals</h3>
+    <p>Up to 25% off on select gaming laptops every weekend!</p>
+  </div>
+  <div class="offer-card offer-trade">
+    <div class="offer-icon">🔄</div>
+    <h3>Exchange Offer</h3>
+    <p>Trade-in your old laptop and get up to ₹15,000 off.</p>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="section why-section">
+  <div class="section-header">
+    <h2>Why Shivam Laptop Center?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <h4>Free Delivery</h4>
+      <p>Free shipping on orders above ₹20,000 across India.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <h4>Genuine Products</h4>
+      <p>100% original with manufacturer warranty on every laptop.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔧</div>
+      <h4>Expert Support</h4>
+      <p>Pre & post-sale technical support by certified experts.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">↩️</div>
+      <h4>Easy Returns</h4>
+      <p>7-day hassle-free return & replacement policy.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <h4>24/7 Chat</h4>
+      <p>Round-the-clock customer support via chat & phone.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <h4>Best Prices</h4>
+      <p>Price match guarantee – we beat any verified price.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testimonials-section">
+  <div class="section-header">
+    <h2>What Our Customers Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <p>"Got my Dell XPS at the best price! Delivery was super fast and packaging was premium."</p>
+      <div class="testi-author"><strong>Rahul Sharma</strong> · Delhi ⭐⭐⭐⭐⭐</div>
+    </div>
+    <div class="testi-card">
+      <p>"Excellent customer service. They helped me choose the right laptop for video editing."</p>
+      <div class="testi-author"><strong>Priya Kapoor</strong> · Mumbai ⭐⭐⭐⭐⭐</div>
+    </div>
+    <div class="testi-card">
+      <p>"Exchange offer was amazing! Got ₹12,000 off my new Lenovo. Highly recommend."</p>
+      <div class="testi-author"><strong>Arjun Singh</strong> · Pune ⭐⭐⭐⭐⭐</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <h2>Get Exclusive Deals in Your Inbox</h2>
+    <p>Subscribe and never miss a sale or new arrival.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Enter your email address" required/>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="newsletter-msg" id="newsletterMsg"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-icon">⚡</span><span>Shivam<b>Laptop</b>Center</span></div>
+      <p>Your trusted partner for premium laptops, accessories and expert tech advice since 2015.</p>
+      <div class="social-links">
+        <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="blog.html">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="products.html?cat=gaming">Gaming Laptops</a>
+      <a href="products.html?cat=business">Business Laptops</a>
+      <a href="products.html?cat=student">Student Laptops</a>
+      <a href="products.html?cat=creator">Creator Laptops</a>
+      <a href="products.html?cat=refurbished">Refurbished</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">FAQ</a>
+      <a href="#">Track Order</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Warranty</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p>📍 Shop No. 12, Tech Market, Kharar, Punjab 140301</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ info@shivamlaptopcenter.in</p>
+      <p>🕐 Mon–Sat: 10AM – 8PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Shivam Laptop Center. All rights reserved.</p>
+    <div class="payment-icons">
+      <span>💳 Visa</span><span>🏦 UPI</span><span>📱 Paytm</span><span>🏧 NetBanking</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

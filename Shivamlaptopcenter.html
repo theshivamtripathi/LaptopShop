@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shivam Laptop Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#08090f;--bg2:#0f1119;--bg3:#161924;--card:#131724;
+  --accent:#3b82f6;--accent2:#818cf8;--glow:#3b82f622;
+  --text:#eef2ff;--muted:#7986a8;--border:#ffffff10;
+  --success:#22c55e;--warn:#f59e0b;--danger:#ef4444;
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif}
+a{text-decoration:none;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;background:#08090fee;backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:.3s}
+#nav.scrolled{box-shadow:0 4px 40px #0009}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:1.2rem;padding:.85rem 1.4rem}
+.logo{display:flex;align-items:center;gap:.45rem;font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;white-space:nowrap;cursor:pointer}
+.logo-bolt{font-size:1.3rem}
+.logo b{color:var(--accent)}
+.nav-links{display:flex;gap:1.6rem;margin-left:auto}
+.nav-links a{font-size:.88rem;font-weight:500;color:var(--muted);position:relative;transition:color .2s;cursor:pointer}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent);border-radius:99px;transform:scaleX(0);transition:transform .2s}
+.nav-links a:hover,.nav-links a.act{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.act::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:.6rem;margin-left:1rem}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.95rem;transition:all .2s;color:var(--text);position:relative}
+.icon-btn:hover{background:var(--accent);border-color:var(--accent)}
+.cart-badge{position:absolute;top:-5px;right:-5px;background:var(--accent);color:#fff;border-radius:99px;font-size:.65rem;font-weight:800;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.btn-signin{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:.42rem 1.1rem;border-radius:8px;font-weight:700;font-size:.83rem;transition:all .2s;white-space:nowrap;border:none;cursor:pointer;font-family:'Syne',sans-serif}
+.btn-signin:hover{opacity:.88;transform:translateY(-1px)}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;padding:.2rem}
+.mob-menu{display:none;flex-direction:column;background:var(--bg2);border-top:1px solid var(--border);padding:1rem 1.4rem}
+.mob-menu a{padding:.6rem 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:.92rem;cursor:pointer}
+.mob-menu.open{display:flex}
+
+/* ── BUTTONS ── */
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:.72rem 1.8rem;border-radius:10px;font-weight:700;font-size:.93rem;border:none;cursor:pointer;transition:all .25s;font-family:'Syne',sans-serif;box-shadow:0 4px 20px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px #3b82f650}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:transparent;color:var(--text);padding:.72rem 1.8rem;border-radius:10px;font-weight:600;font-size:.93rem;cursor:pointer;border:1px solid var(--border);transition:all .25s;font-family:'Syne',sans-serif}
+.btn-outline:hover{background:var(--bg3);border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:.45rem 1rem;font-size:.8rem;border-radius:8px}
+.w100{width:100%}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;padding-top:62px;min-height:100vh}
+.page.active{display:block}
+
+/* ── HERO ── */
+#page-home .hero{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:3rem;padding:4rem 1.4rem 3rem;min-height:calc(100vh - 62px)}
+.hero-bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 55% 55% at 75% 50%,#3b82f614,transparent 65%),radial-gradient(ellipse 35% 45% at 5% 85%,#6366f10a,transparent 65%),var(--bg)}
+.hero-left{flex:1}
+.hero-pill{display:inline-flex;align-items:center;gap:.4rem;background:#3b82f618;color:var(--accent);border:1px solid #3b82f630;border-radius:99px;padding:.3rem .9rem;font-size:.8rem;font-weight:700;margin-bottom:1.4rem;animation:up .6s ease both}
+.hero h1{font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:800;line-height:1.08;animation:up .7s .1s ease both}
+.grad{background:linear-gradient(135deg,#60a5fa,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:460px;margin:1.1rem 0 2rem;line-height:1.75;animation:up .7s .2s ease both}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;animation:up .7s .3s ease both}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.8rem;animation:up .7s .4s ease both}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats strong{font-size:1.5rem;font-weight:800;font-family:'Syne',sans-serif}
+.hero-stats span{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.hero-right{flex:1;display:flex;align-items:center;justify-content:center;position:relative;animation:up .8s .2s ease both}
+.hero-glow{position:absolute;inset:-50px;background:radial-gradient(ellipse,#3b82f620,transparent 65%);border-radius:50%;animation:pulse 4s ease-in-out infinite}
+.hero-right img{border-radius:20px;width:100%;max-width:560px;box-shadow:0 30px 80px #00000090;border:1px solid var(--border);position:relative;z-index:1}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MARQUEE ── */
+.marquee-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.85rem 0;overflow:hidden}
+.marquee-track{display:flex;gap:3.5rem;white-space:nowrap;animation:marquee 22s linear infinite}
+.marquee-track span{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--muted);letter-spacing:.1em}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION ── */
+.sec{padding:4.5rem 1.4rem;max-width:1280px;margin:0 auto}
+.sec-hd{text-align:center;margin-bottom:2.8rem}
+.sec-hd h2{font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:800}
+.sec-hd p{color:var(--muted);margin-top:.45rem;font-size:.95rem}
+.sec-hd-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.sec-hd-row h2{font-size:clamp(1.5rem,2.5vw,2rem);font-weight:800}
+.view-all{color:var(--accent);font-size:.88rem;font-weight:700;cursor:pointer}
+.view-all:hover{text-decoration:underline}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+.cat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem 1.4rem;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.cat-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 12px 40px var(--glow)}
+.cat-ic{font-size:2.3rem;margin-bottom:.9rem}
+.cat-card h3{font-size:1.05rem;font-weight:700;margin-bottom:.25rem}
+.cat-card p{color:var(--muted);font-size:.82rem}
+
+/* ── PRODUCT CARD ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.3rem}
+.pcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;animation:up .4s ease both}
+.pcard:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 44px var(--glow)}
+.pcard-img{position:relative;background:#0b0e1a;aspect-ratio:4/3;overflow:hidden}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pcard:hover .pcard-img img{transform:scale(1.06)}
+.badges{position:absolute;top:.6rem;left:.6rem;display:flex;flex-direction:column;gap:.25rem}
+.badge{display:inline-block;padding:.18rem .55rem;border-radius:5px;font-size:.65rem;font-weight:800}
+.b-new{background:var(--success);color:#fff}
+.b-sale{background:var(--danger);color:#fff}
+.b-hot{background:var(--warn);color:#000}
+.wish-btn{position:absolute;top:.6rem;right:.6rem;background:#00000055;border:1px solid var(--border);border-radius:7px;padding:.28rem .45rem;cursor:pointer;font-size:.95rem;transition:all .2s;backdrop-filter:blur(6px);color:var(--muted)}
+.wish-btn:hover,.wish-btn.on{color:#ef4444;border-color:#ef4444;background:#ef444420}
+.pcard-body{padding:1.1rem;flex:1;display:flex;flex-direction:column}
+.pbrand{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700}
+.pname{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin:.28rem 0 .55rem;line-height:1.3}
+.ptags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.65rem}
+.ptag{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:.16rem .45rem;font-size:.67rem;color:var(--muted)}
+.prating{color:var(--warn);font-size:.77rem;margin-bottom:.65rem}
+.pprice{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.9rem;margin-top:auto}
+.pcurr{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800}
+.porig{font-size:.8rem;color:var(--muted);text-decoration:line-through}
+.poff{font-size:.72rem;color:var(--success);font-weight:700}
+.pactions{display:flex;gap:.45rem}
+.btn-cart{flex:1;background:var(--accent);color:#fff;border:none;padding:.58rem;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-cart:hover{background:var(--accent2)}
+.btn-buy{background:transparent;color:var(--text);border:1px solid var(--border);padding:.58rem .7rem;border-radius:8px;font-size:.82rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-buy:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── OFFERS ── */
+.offers-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.offers-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding:0}
+.offer-block{display:flex;align-items:center;gap:1rem;padding:1.8rem 2.2rem;border-right:1px solid var(--border)}
+.offer-block:last-child{border-right:none}
+.offer-ic{font-size:2rem;flex-shrink:0}
+.offer-block h4{font-size:.95rem;font-weight:700;margin-bottom:.25rem}
+.offer-block p{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* ── WHY ── */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.why-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;transition:all .3s}
+.why-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.why-ic{font-size:1.8rem;margin-bottom:.85rem}
+.why-card h4{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.why-card p{color:var(--muted);font-size:.83rem;line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.tcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;position:relative}
+.tcard::before{content:'"';position:absolute;top:.4rem;left:1.1rem;font-size:3.5rem;color:var(--accent);opacity:.18;font-family:serif;line-height:1}
+.tcard p{color:var(--muted);line-height:1.7;font-size:.9rem;margin-bottom:1rem}
+.tauth{font-size:.82rem;font-weight:700}
+
+/* ── NEWSLETTER ── */
+.newsletter{background:linear-gradient(135deg,#141828,#0e1120);border-top:1px solid var(--border);padding:4rem 1.4rem;text-align:center}
+.nl-inner{max-width:520px;margin:0 auto}
+.nl-inner h2{font-size:clamp(1.5rem,2.8vw,2rem);font-weight:800;margin-bottom:.6rem}
+.nl-inner p{color:var(--muted);margin-bottom:1.6rem}
+.nl-form{display:flex;gap:.5rem;max-width:420px;margin:0 auto}
+.nl-form input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.7rem 1rem;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.88rem}
+.nl-form input:focus{outline:none;border-color:var(--accent)}
+.nl-msg{color:var(--success);font-size:.88rem;margin-top:.9rem;min-height:1.2rem}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.4fr;gap:2.5rem;max-width:1280px;margin:0 auto;padding:3.5rem 1.4rem 2rem}
+.fbrand p{color:var(--muted);font-size:.84rem;line-height:1.7;margin:1rem 0}
+.socials{display:flex;gap:.7rem}
+.socials a{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--border);border-radius:7px;transition:all .2s}
+.socials a:hover{background:var(--accent);border-color:var(--accent)}
+.fcol h5{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.1rem;color:var(--text)}
+.fcol a,.fcol p{display:block;color:var(--muted);font-size:.82rem;margin-bottom:.55rem;line-height:1.5;transition:color .2s;cursor:pointer}
+.fcol a:hover{color:var(--accent)}
+.foot-bottom{border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:1280px;margin:0 auto;padding:1.3rem 1.4rem;font-size:.78rem;color:var(--muted)}
+.pay-icons{display:flex;gap:.6rem}
+.pay-icons span{background:var(--bg3);border:1px solid var(--border);padding:.25rem .6rem;border-radius:5px;font-size:.7rem}
+
+/* ── SHOP PAGE ── */
+.shop-wrap{max-width:1280px;margin:0 auto;padding:2rem 1.4rem;display:grid;grid-template-columns:240px 1fr;gap:2rem}
+.sidebar{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;align-self:start;position:sticky;top:74px}
+.sidebar h3{font-size:1rem;font-weight:800;margin-bottom:1.4rem}
+.fgroup{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
+.fgroup:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.fgroup h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:.8rem}
+.fgroup label{display:flex;align-items:center;gap:.5rem;margin-bottom:.45rem;font-size:.85rem;color:var(--muted);cursor:pointer}
+.fgroup label:hover{color:var(--text)}
+.fgroup input{accent-color:var(--accent)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem;flex-wrap:wrap;gap:.8rem}
+.toolbar span{color:var(--muted);font-size:.84rem}
+.toolbar select{background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:.45rem .9rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.83rem;cursor:pointer}
+.shop-page-hero{background:linear-gradient(180deg,#0e1424,var(--bg));border-bottom:1px solid var(--border);text-align:center;padding:5.5rem 1.4rem 2.5rem}
+.shop-page-hero h1{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800}
+.shop-page-hero p{color:var(--muted);margin-top:.4rem}
+
+/* ── CART ── */
+.cart-page{max-width:1280px;margin:0 auto;padding:2rem 1.4rem}
+.cart-page h1{font-size:2rem;font-weight:800;margin-bottom:2rem}
+.cart-layout{display:grid;grid-template-columns:1fr 340px;gap:2rem}
+.cart-list{}
+.citem{display:flex;gap:1rem;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-bottom:1rem}
+.citem img{width:96px;height:70px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.citem-info{flex:1}
+.citem-info h4{font-size:.9rem;font-weight:700;margin-bottom:.25rem}
+.citem-info p{color:var(--muted);font-size:.78rem}
+.qty-ctrl{display:flex;align-items:center;gap:.45rem;margin-top:.6rem}
+.qty-ctrl button{width:26px;height:26px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.qty-ctrl button:hover{background:var(--accent);border-color:var(--accent)}
+.qty-ctrl span{font-weight:700;min-width:22px;text-align:center;font-size:.9rem}
+.citem-price{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;white-space:nowrap}
+.rm-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:.2rem;transition:color .2s}
+.rm-btn:hover{color:var(--danger)}
+.cart-empty{text-align:center;padding:4rem 2rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r)}
+.cart-empty p{color:var(--muted);margin:1rem 0 1.5rem;font-size:.95rem}
+.summary-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;align-self:start;position:sticky;top:74px}
+.summary-box h3{font-size:1.1rem;font-weight:800;margin-bottom:1.3rem}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.87rem;color:var(--muted)}
+.srow.tot{color:var(--text);font-weight:800;font-family:'Syne',sans-serif;font-size:1.05rem;border-bottom:none;margin-top:.4rem}
+.coupon-row{display:flex;gap:.45rem;margin:.9rem 0}
+.coupon-row input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.45rem .75rem;border-radius:8px;font-size:.82rem}
+.coupon-row button{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.45rem .75rem;border-radius:8px;cursor:pointer;font-size:.82rem}
+.coupon-row button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── CHECKOUT ── */
+.co-page{max-width:1280px;margin:0 auto;padding:2rem 1.4rem}
+.co-page h1{font-size:2rem;font-weight:800;margin-bottom:2rem}
+.co-layout{display:grid;grid-template-columns:1fr 360px;gap:2rem}
+.co-form-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:2rem}
+.co-form-box h2,.co-sum-box h2{font-size:1.2rem;font-weight:800;margin-bottom:1.5rem}
+.co-sum-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;align-self:start;position:sticky;top:74px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.38rem}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.65rem .9rem;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.88rem;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--accent);background:#1a1e2e}
+.fg select option{background:var(--bg2)}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.5rem}
+.popt{display:flex;align-items:center;gap:.55rem;background:var(--bg3);border:1px solid var(--border);padding:.8rem;border-radius:9px;cursor:pointer;font-size:.87rem;transition:all .2s}
+.popt:hover{border-color:var(--accent)}
+.popt input{accent-color:var(--accent)}
+.co-item{display:flex;gap:.75rem;align-items:center;margin-bottom:.85rem;padding-bottom:.85rem;border-bottom:1px solid var(--border)}
+.co-item:last-child{border-bottom:none}
+.co-item img{width:54px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0}
+.co-item-name{flex:1;font-size:.83rem;font-weight:600}
+.co-item-qty{font-size:.75rem;color:var(--muted)}
+.co-item-price{font-weight:800;font-size:.9rem;white-space:nowrap}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:#000b;backdrop-filter:blur(10px);z-index:1000;display:none;align-items:center;justify-content:center}
+.overlay.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:2.8rem 2.2rem;text-align:center;max-width:380px;width:90%;animation:up .35s ease}
+.modal h2{font-size:1.7rem;font-weight:800;margin:1rem 0 .5rem}
+.modal p{color:var(--muted);line-height:1.6;font-size:.9rem}
+.modal .ordnum{font-size:1.1rem;font-weight:800;color:var(--accent);margin:.8rem 0}
+
+/* ── LOGIN ── */
+.auth-wrap{min-height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center;padding:2rem 1.4rem}
+.auth-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;max-width:400px}
+.auth-top{text-align:center;margin-bottom:2rem}
+.auth-top .ic{font-size:2.5rem;margin-bottom:.7rem}
+.auth-top h2{font-size:1.7rem;font-weight:800;margin-bottom:.3rem}
+.auth-top p{color:var(--muted);font-size:.88rem}
+.or-div{display:flex;align-items:center;gap:.9rem;margin:1.4rem 0;color:var(--muted);font-size:.82rem}
+.or-div::before,.or-div::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3.5rem}
+.cinfo h2{font-size:1.7rem;font-weight:800;margin-bottom:1.3rem}
+.cinfo-item{display:flex;gap:.9rem;margin-bottom:1.3rem}
+.cinfo-item .ic{font-size:1.3rem;flex-shrink:0;margin-top:.1rem}
+.cinfo-item strong{display:block;font-size:.88rem;font-weight:700;margin-bottom:.2rem}
+.cinfo-item p{color:var(--muted);font-size:.83rem;line-height:1.5}
+.map{margin-top:1.3rem;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.cform h2{font-size:1.7rem;font-weight:800;margin-bottom:1.3rem}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.about-img{border-radius:18px;box-shadow:0 20px 60px #00000055;border:1px solid var(--border);width:100%}
+.about-text h2{font-size:1.9rem;font-weight:800;margin-bottom:1.1rem}
+.about-text p{color:var(--muted);font-size:.92rem;line-height:1.8;margin-bottom:.9rem}
+.astats{display:flex;gap:2rem;margin-top:1.8rem}
+.astats div{display:flex;flex-direction:column}
+.astats strong{font-size:1.7rem;font-weight:800;color:var(--accent);font-family:'Syne',sans-serif}
+.astats span{font-size:.75rem;color:var(--muted)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+.tcard2{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;text-align:center;transition:all .3s}
+.tcard2:hover{border-color:var(--accent);transform:translateY(-3px)}
+.tcard2 .av{font-size:2.8rem;margin-bottom:.9rem}
+.tcard2 h4{font-size:.95rem;font-weight:700;margin-bottom:.25rem}
+.tcard2 p{color:var(--muted);font-size:.82rem}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:1.8rem;right:1.8rem;z-index:999;background:var(--bg2);border:1px solid var(--accent);color:var(--text);padding:.85rem 1.4rem;border-radius:12px;font-size:.88rem;font-weight:600;box-shadow:0 8px 32px var(--glow);transform:translateY(90px);opacity:0;transition:all .3s;max-width:300px;pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ── PAGE HERO SMALL ── */
+.pg-hero{background:linear-gradient(180deg,#0d1220,var(--bg));border-bottom:1px solid var(--border);text-align:center;padding:5.5rem 1.4rem 2.5rem}
+.pg-hero h1{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800}
+.pg-hero p{color:var(--muted);margin-top:.4rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .offers-inner{grid-template-columns:1fr}
+  .offer-block{border-right:none;border-bottom:1px solid var(--border)}
+  .offer-block:last-child{border-bottom:none}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  #page-home .hero{flex-direction:column;padding-top:2.5rem;min-height:auto}
+  .hero-right{width:100%}
+  .shop-wrap{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .cart-layout,.co-layout{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .btn-signin{display:none}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .pay-opts{grid-template-columns:1fr}
+  .hero-stats{gap:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="logo" onclick="go('home')">
+      <span class="logo-bolt">⚡</span>
+      <span>Shivam<b>Laptop</b>Center</span>
+    </div>
+    <div class="nav-links">
+      <a onclick="go('home')" id="nl-home" class="act">Home</a>
+      <a onclick="go('shop')" id="nl-shop">Shop</a>
+      <a onclick="go('about')" id="nl-about">About</a>
+      <a onclick="go('contact')" id="nl-contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="icon-btn" onclick="go('shop')" title="Search">🔍</div>
+      <div class="icon-btn" title="Wishlist">♡</div>
+      <div class="icon-btn" onclick="go('cart')" title="Cart" style="width:auto;padding:0 .6rem;gap:.3rem;font-size:.82rem">
+        🛒 <span class="cart-badge" id="cartBadge">0</span>
+      </div>
+      <button class="btn-signin" onclick="go('login')">Sign In</button>
+    </div>
+    <button class="hamburger" onclick="toggleMob()">☰</button>
+  </div>
+  <div class="mob-menu" id="mobMenu">
+    <a onclick="go('home');toggleMob()">Home</a>
+    <a onclick="go('shop');toggleMob()">Shop</a>
+    <a onclick="go('about');toggleMob()">About</a>
+    <a onclick="go('contact');toggleMob()">Contact</a>
+    <a onclick="go('cart');toggleMob()">Cart 🛒</a>
+    <a onclick="go('login');toggleMob()">Sign In</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero-bg"></div>
+
+  <!-- Hero -->
+  <div class="sec" style="padding-top:0">
+    <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:3rem;padding:4rem 0 3rem;min-height:calc(100vh - 62px)">
+      <div class="hero-left" style="flex:1">
+        <div class="hero-pill">🔥 Best Prices in Town</div>
+        <h1 style="font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:800;line-height:1.08;animation:up .7s .1s ease both">
+          Power Your<br/><span class="grad">Digital World</span>
+        </h1>
+        <p class="hero-sub">Premium laptops for professionals, gamers &amp; creators. EMI available. Free shipping across India.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="go('shop')">Shop Now</button>
+          <button class="btn-outline" onclick="go('about')">Learn More</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2000+</strong><span>Laptops Sold</span></div>
+          <div><strong>50+</strong><span>Brands</span></div>
+          <div><strong>4.9★</strong><span>Rating</span></div>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;animation:up .8s .2s ease both">
+        <div class="hero-glow"></div>
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700&q=80" alt="Laptop" style="border-radius:20px;width:100%;max-width:560px;box-shadow:0 30px 80px #00000090;border:1px solid var(--border);position:relative;z-index:1"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>Dell</span><span>HP</span><span>Lenovo</span><span>Apple</span><span>Asus</span><span>Acer</span><span>MSI</span><span>Razer</span>
+      <span>Dell</span><span>HP</span><span>Lenovo</span><span>Apple</span><span>Asus</span><span>Acer</span><span>MSI</span><span>Razer</span>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="sec">
+    <div class="sec-hd"><h2>Shop by Category</h2><p>Find the perfect machine for your needs</p></div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterAndGo('gaming')"><div class="cat-ic">🎮</div><h3>Gaming</h3><p>High-performance rigs</p></div>
+      <div class="cat-card" onclick="filterAndGo('business')"><div class="cat-ic">💼</div><h3>Business</h3><p>Slim &amp; powerful</p></div>
+      <div class="cat-card" onclick="filterAndGo('student')"><div class="cat-ic">🎓</div><h3>Student</h3><p>Budget-friendly picks</p></div>
+      <div class="cat-card" onclick="filterAndGo('creator')"><div class="cat-ic">🎨</div><h3>Creator</h3><p>For design &amp; video</p></div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <div class="sec" style="padding-top:0">
+    <div class="sec-hd-row">
+      <h2>Featured Laptops</h2>
+      <span class="view-all" onclick="go('shop')">View All →</span>
+    </div>
+    <div class="grid" id="featGrid"></div>
+  </div>
+
+  <!-- Offers Strip -->
+  <div class="offers-strip">
+    <div class="offers-inner">
+      <div class="offer-block"><div class="offer-ic">💳</div><div><h4>0% EMI Available</h4><p>No-cost EMI on all orders above ₹30,000 for up to 12 months.</p></div></div>
+      <div class="offer-block"><div class="offer-ic">🔥</div><div><h4>Weekend Deals</h4><p>Up to 25% off on select gaming laptops every weekend!</p></div></div>
+      <div class="offer-block"><div class="offer-ic">🔄</div><div><h4>Exchange Offer</h4><p>Trade-in your old laptop and get up to ₹15,000 off.</p></div></div>
+    </div>
+  </div>
+
+  <!-- Why Us -->
+  <div class="sec">
+    <div class="sec-hd"><h2>Why Shivam Laptop Center?</h2></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-ic">🚚</div><h4>Free Delivery</h4><p>Free shipping on orders above ₹20,000 across India.</p></div>
+      <div class="why-card"><div class="why-ic">🛡️</div><h4>Genuine Products</h4><p>100% original with manufacturer warranty on every laptop.</p></div>
+      <div class="why-card"><div class="why-ic">🔧</div><h4>Expert Support</h4><p>Pre &amp; post-sale technical support by certified experts.</p></div>
+      <div class="why-card"><div class="why-ic">↩️</div><h4>Easy Returns</h4><p>7-day hassle-free return &amp; replacement policy.</p></div>
+      <div class="why-card"><div class="why-ic">💬</div><h4>24/7 Chat</h4><p>Round-the-clock customer support via chat &amp; phone.</p></div>
+      <div class="why-card"><div class="why-ic">🏆</div><h4>Best Prices</h4><p>Price match guarantee – we beat any verified price.</p></div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="sec">
+      <div class="sec-hd"><h2>What Our Customers Say</h2></div>
+      <div class="testi-grid">
+        <div class="tcard"><p>"Got my Dell XPS at the best price! Delivery was super fast and packaging was premium."</p><div class="tauth">Rahul Sharma · Delhi ⭐⭐⭐⭐⭐</div></div>
+        <div class="tcard"><p>"Excellent customer service. They helped me choose the right laptop for video editing."</p><div class="tauth">Priya Kapoor · Mumbai ⭐⭐⭐⭐⭐</div></div>
+        <div class="tcard"><p>"Exchange offer was amazing! Got ₹12,000 off on my new Lenovo. Highly recommended."</p><div class="tauth">Arjun Singh · Pune ⭐⭐⭐⭐⭐</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="newsletter">
+    <div class="nl-inner">
+      <h2>Get Exclusive Deals in Your Inbox</h2>
+      <p>Subscribe and never miss a sale or new arrival.</p>
+      <form class="nl-form" onsubmit="nlSub(event)">
+        <input type="email" placeholder="Enter your email address" required/>
+        <button type="submit" class="btn-primary btn-sm">Subscribe</button>
+      </form>
+      <div class="nl-msg" id="nlMsg"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="fbrand">
+        <div class="logo" style="cursor:default"><span class="logo-bolt">⚡</span><span>Shivam<b>Laptop</b>Center</span></div>
+        <p>Your trusted partner for premium laptops, accessories and expert tech advice since 2015.</p>
+        <div class="socials"><a>📘</a><a>📸</a><a>🐦</a><a>▶️</a></div>
+      </div>
+      <div class="fcol">
+        <h5>Quick Links</h5>
+        <a onclick="go('home')">Home</a><a onclick="go('shop')">Shop</a>
+        <a onclick="go('about')">About Us</a><a onclick="go('contact')">Contact</a>
+      </div>
+      <div class="fcol">
+        <h5>Categories</h5>
+        <a onclick="filterAndGo('gaming')">Gaming Laptops</a>
+        <a onclick="filterAndGo('business')">Business Laptops</a>
+        <a onclick="filterAndGo('student')">Student Laptops</a>
+        <a onclick="filterAndGo('creator')">Creator Laptops</a>
+      </div>
+      <div class="fcol">
+        <h5>Support</h5>
+        <a>FAQ</a><a>Track Order</a><a>Return Policy</a><a>Warranty</a>
+      </div>
+      <div class="fcol">
+        <h5>Contact Us</h5>
+        <p>📍 Shop No. 12, Tech Market, Kharar, Punjab 140301</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ info@shivamlaptopcenter.in</p>
+        <p>🕐 Mon–Sat: 10AM – 8PM</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Shivam Laptop Center. All rights reserved.</p>
+      <div class="pay-icons"><span>💳 Visa</span><span>🏦 UPI</span><span>📱 Paytm</span><span>🏧 NetBanking</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: SHOP
+════════════════════════════════════ -->
+<div class="page" id="page-shop">
+  <div class="shop-page-hero">
+    <h1>Our Laptop Collection</h1>
+    <p>Premium laptops from the world's best brands</p>
+  </div>
+  <div class="shop-wrap">
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <div class="fgroup">
+        <h4>Category</h4>
+        <label><input type="checkbox" name="fcat" value="gaming" onchange="renderShop()"> Gaming</label>
+        <label><input type="checkbox" name="fcat" value="business" onchange="renderShop()"> Business</label>
+        <label><input type="checkbox" name="fcat" value="student" onchange="renderShop()"> Student</label>
+        <label><input type="checkbox" name="fcat" value="creator" onchange="renderShop()"> Creator</label>
+      </div>
+      <div class="fgroup">
+        <h4>Brand</h4>
+        <label><input type="checkbox" name="fbrand" value="Dell" onchange="renderShop()"> Dell</label>
+        <label><input type="checkbox" name="fbrand" value="HP" onchange="renderShop()"> HP</label>
+        <label><input type="checkbox" name="fbrand" value="Lenovo" onchange="renderShop()"> Lenovo</label>
+        <label><input type="checkbox" name="fbrand" value="Apple" onchange="renderShop()"> Apple</label>
+        <label><input type="checkbox" name="fbrand" value="Asus" onchange="renderShop()"> Asus</label>
+        <label><input type="checkbox" name="fbrand" value="Acer" onchange="renderShop()"> Acer</label>
+        <label><input type="checkbox" name="fbrand" value="MSI" onchange="renderShop()"> MSI</label>
+        <label><input type="checkbox" name="fbrand" value="Razer" onchange="renderShop()"> Razer</label>
+      </div>
+      <div class="fgroup">
+        <h4>Price Range</h4>
+        <label><input type="radio" name="fprice" value="all" checked onchange="renderShop()"> All</label>
+        <label><input type="radio" name="fprice" value="u30" onchange="renderShop()"> Under ₹30,000</label>
+        <label><input type="radio" name="fprice" value="30-60" onchange="renderShop()"> ₹30,000–₹60,000</label>
+        <label><input type="radio" name="fprice" value="60-100" onchange="renderShop()"> ₹60,000–₹1,00,000</label>
+        <label><input type="radio" name="fprice" value="a100" onchange="renderShop()"> Above ₹1,00,000</label>
+      </div>
+      <div class="fgroup">
+        <h4>RAM</h4>
+        <label><input type="checkbox" name="fram" value="8GB" onchange="renderShop()"> 8 GB</label>
+        <label><input type="checkbox" name="fram" value="16GB" onchange="renderShop()"> 16 GB</label>
+        <label><input type="checkbox" name="fram" value="32GB" onchange="renderShop()"> 32 GB</label>
+      </div>
+      <button class="btn-outline w100" onclick="clearFilters()">Clear Filters</button>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <span id="resCount">Showing all products</span>
+        <select id="sortSel" onchange="renderShop()">
+          <option value="">Sort: Featured</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+      <div class="grid" id="shopGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: CART
+════════════════════════════════════ -->
+<div class="page" id="page-cart">
+  <div class="pg-hero"><h1>Your Cart 🛒</h1></div>
+  <div class="cart-page">
+    <div class="cart-layout">
+      <div id="cartList"></div>
+      <div id="cartSummary"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: CHECKOUT
+════════════════════════════════════ -->
+<div class="page" id="page-checkout">
+  <div class="pg-hero"><h1>Checkout</h1></div>
+  <div class="co-page">
+    <div class="co-layout">
+      <div class="co-form-box">
+        <h2>Shipping Details</h2>
+        <form onsubmit="placeOrder(event)">
+          <div class="form-row">
+            <div class="fg"><label>First Name *</label><input type="text" placeholder="Shivam" required/></div>
+            <div class="fg"><label>Last Name *</label><input type="text" placeholder="Tripathi" required/></div>
+          </div>
+          <div class="fg"><label>Email *</label><input type="email" placeholder="st9593279@gmail.com" required/></div>
+          <div class="fg"><label>Phone *</label><input type="tel" placeholder="+91 852827 0471" required/></div>
+          <div class="fg"><label>Address *</label><input type="text" placeholder="House No., Street Name" required/></div>
+          <div class="form-row">
+            <div class="fg"><label>City *</label><input type="text" placeholder="Kharar" required/></div>
+            <div class="fg"><label>PIN Code *</label><input type="text" placeholder="140301" required/></div>
+          </div>
+          <div class="fg">
+            <label>State *</label>
+            <select required>
+              <option value="">uttar predesh</option>
+              <option>Punjab</option><option>Delhi</option><option>Maharashtra</option>
+              <option>Karnataka</option><option>Tamil Nadu</option><option>Uttar Pradesh</option>
+              <option>Rajasthan</option><option>Gujarat</option><option>West Bengal</option>
+            </select>
+          </div>
+          <h2 style="margin:1.5rem 0 1rem">Payment Method</h2>
+          <div class="pay-opts">
+            <label class="popt"><input type="radio" name="pay" value="upi" checked/> 📱 UPI / QR</label>
+            <label class="popt"><input type="radio" name="pay" value="card"/> 💳 Card</label>
+            <label class="popt"><input type="radio" name="pay" value="nb"/> 🏦 Net Banking</label>
+            <label class="popt"><input type="radio" name="pay" value="emi"/> 💰 No-cost EMI</label>
+            <label class="popt"><input type="radio" name="pay" value="cod"/> 🏠 Cash on Delivery</label>
+          </div>
+          <button type="submit" class="btn-primary w100" style="font-size:1rem;padding:.85rem">Place Order →</button>
+        </form>
+      </div>
+      <div class="co-sum-box">
+        <h2>Order Summary</h2>
+        <div id="coItems"></div>
+        <div id="coTotals"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: LOGIN
+════════════════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-box" id="loginBox">
+      <div class="auth-top"><div class="ic">⚡</div><h2>Welcome Back!</h2><p>Sign in to your account</p></div>
+      <form onsubmit="doLogin(event)">
+        <div class="fg"><label>Email</label><input type="email" placeholder="you@example.com" required/></div>
+        <div class="fg"><label>Password</label><input type="password" placeholder="••••••••" required/></div>
+        <div style="text-align:right;margin-bottom:1rem"><a style="color:var(--accent);font-size:.82rem;cursor:pointer">Forgot password?</a></div>
+        <button type="submit" class="btn-primary w100">Sign In</button>
+      </form>
+      <p style="text-align:center;margin-top:1.3rem;font-size:.85rem;color:var(--muted)">
+        No account? <a onclick="showReg()" style="color:var(--accent);cursor:pointer">Register</a>
+      </p>
+      <div class="or-div"><span>OR</span></div>
+      <button class="btn-outline w100" onclick="guestGo()">Continue as Guest</button>
+    </div>
+    <div class="auth-box" id="regBox" style="display:none">
+      <div class="auth-top"><div class="ic">🎉</div><h2>Create Account</h2><p>Join for exclusive deals</p></div>
+      <form onsubmit="doReg(event)">
+        <div class="fg"><label>Full Name</label><input type="text" placeholder="Rahul Sharma" required/></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="you@example.com" required/></div>
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 98765 43210" required/></div>
+        <div class="fg"><label>Password</label><input type="password" placeholder="Create a password" required/></div>
+        <button type="submit" class="btn-primary w100">Create Account</button>
+      </form>
+      <p style="text-align:center;margin-top:1.3rem;font-size:.85rem;color:var(--muted)">
+        Have an account? <a onclick="showLogin()" style="color:var(--accent);cursor:pointer">Sign In</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: ABOUT
+════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="pg-hero"><h1>About Us</h1><p>The story behind Shivam Laptop Center</p></div>
+  <div class="sec">
+    <div class="about-grid">
+      <img class="about-img" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=640&q=80" alt="About"/>
+      <div class="about-text">
+        <h2>Trusted Since 2015</h2>
+        <p>Shivam Laptop Center started with a single goal — to make premium laptops accessible and affordable for everyone. From a small shop in Kharar, Punjab, we have grown into a trusted name with thousands of satisfied customers across India.</p>
+        <p>We partner directly with top brands like Dell, HP, Lenovo, Apple, Asus, and Acer to offer you the best prices with 100% genuine products and official warranty.</p>
+        <p>Our team of certified tech experts is always available to help you find the perfect laptop — whether you're a student, a professional, a gamer, or a creative.</p>
+        <div class="astats">
+          <div><strong>10+</strong><span>Years in Business</span></div>
+          <div><strong>2000+</strong><span>Happy Customers</span></div>
+          <div><strong>50+</strong><span>Brand Partners</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec" style="padding-top:0">
+    <div class="sec-hd"><h2>Meet Our Team</h2></div>
+    <div class="team-grid">
+      <div class="tcard2"><div class="av">👨‍💼</div><h4>Shivam Gupta</h4><p>Founder &amp; CEO</p></div>
+      <div class="tcard2"><div class="av">👩‍💻</div><h4>Priya Mehta</h4><p>Tech Specialist</p></div>
+      <div class="tcard2"><div class="av">👨‍🔧</div><h4>Rohit Kumar</h4><p>Service Engineer</p></div>
+      <div class="tcard2"><div class="av">👩‍🎨</div><h4>Anita Singh</h4><p>Customer Relations</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: CONTACT
+════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="pg-hero"><h1>Get In Touch</h1><p>We'd love to hear from you!</p></div>
+  <div class="sec">
+    <div class="contact-grid">
+      <div class="cinfo">
+        <h2>Contact Details</h2>
+        <div class="cinfo-item"><div class="ic">📍</div><div><strong>Address</strong><p>Shop No. 12, Tech Market, Kharar, Punjab 140301</p></div></div>
+        <div class="cinfo-item"><div class="ic">📞</div><div><strong>Phone</strong><p>+91 98765 43210</p></div></div>
+        <div class="cinfo-item"><div class="ic">✉️</div><div><strong>Email</strong><p>info@shivamlaptopcenter.in</p></div></div>
+        <div class="cinfo-item"><div class="ic">🕐</div><div><strong>Hours</strong><p>Mon–Sat: 10AM – 8PM</p></div></div>
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=Kharar,Punjab&output=embed" width="100%" height="220" style="border:0" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="cform">
+        <h2>Send a Message</h2>
+        <form onsubmit="sendMsg(event)">
+          <div class="fg"><label>Name</label><input type="text" placeholder="Your Name" required/></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="you@example.com" required/></div>
+          <div class="fg"><label>Subject</label>
+            <select><option>Product Enquiry</option><option>Order Status</option><option>Service Request</option><option>Return / Refund</option><option>Other</option></select>
+          </div>
+          <div class="fg"><label>Message</label><textarea rows="5" placeholder="Write your message here..." required></textarea></div>
+          <button type="submit" class="btn-primary w100">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="overlay" id="orderModal">
+  <div class="modal">
+    <div style="font-size:3rem">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Thank you for shopping at Shivam Laptop Center.<br/>Your order has been confirmed.</p>
+    <div class="ordnum" id="ordNum"></div>
+    <button class="btn-primary" style="margin-top:1.2rem" onclick="afterOrder()">Back to Home</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════
+   PRODUCT DATA
+══════════════════════════════════════ */
+const PRODUCTS = [
+  {id:1,brand:"Dell",name:"Dell XPS 15 OLED",cat:"creator",price:129999,orig:149999,ram:"16GB",storage:"512GB SSD",cpu:"Intel Core i7",display:'15.6" OLED',rating:4.9,rev:312,badge:"hot",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=500&q=80"},
+  {id:2,brand:"Apple",name:"MacBook Pro M3 14\"",cat:"business",price:189900,orig:199900,ram:"16GB",storage:"512GB SSD",cpu:"Apple M3",display:'14" Liquid Retina',rating:4.9,rev:580,badge:"new",img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80"},
+  {id:3,brand:"Asus",name:"ROG Strix G16 Gaming",cat:"gaming",price:99999,orig:119999,ram:"32GB",storage:"1TB SSD",cpu:"Intel Core i9",display:'16" QHD 240Hz',rating:4.8,rev:245,badge:"sale",img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&q=80"},
+  {id:4,brand:"Lenovo",name:"ThinkPad X1 Carbon",cat:"business",price:114999,orig:129999,ram:"16GB",storage:"512GB SSD",cpu:"Intel Core i7",display:'14" IPS',rating:4.7,rev:198,badge:null,img:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&q=80"},
+  {id:5,brand:"HP",name:"HP Pavilion 15",cat:"student",price:49999,orig:59999,ram:"8GB",storage:"256GB SSD",cpu:"AMD Ryzen 5",display:'15.6" FHD',rating:4.4,rev:421,badge:"sale",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80"},
+  {id:6,brand:"Acer",name:"Acer Swift X Creator",cat:"creator",price:74999,orig:84999,ram:"16GB",storage:"512GB SSD",cpu:"AMD Ryzen 7",display:'14" OLED 2.8K',rating:4.6,rev:132,badge:"new",img:"https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=500&q=80"},
+  {id:7,brand:"MSI",name:"MSI Raider GE78 HX",cat:"gaming",price:179999,orig:199999,ram:"32GB",storage:"2TB SSD",cpu:"Intel Core i9 HX",display:'17" QHD 240Hz',rating:4.9,rev:89,badge:"hot",img:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&q=80"},
+  {id:8,brand:"Lenovo",name:"IdeaPad Slim 5 Pro",cat:"student",price:56999,orig:64999,ram:"16GB",storage:"512GB SSD",cpu:"AMD Ryzen 7",display:'14" 2.8K OLED',rating:4.5,rev:310,badge:null,img:"https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=500&q=80"},
+  {id:9,brand:"HP",name:"HP Spectre x360 14",cat:"business",price:134999,orig:149999,ram:"16GB",storage:"1TB SSD",cpu:"Intel Core Ultra 7",display:'14" 2.8K OLED',rating:4.8,rev:175,badge:"new",img:"https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=500&q=80"},
+  {id:10,brand:"Razer",name:"Razer Blade 16",cat:"gaming",price:249999,orig:269999,ram:"32GB",storage:"2TB SSD",cpu:"Intel Core i9",display:'16" QHD+ 240Hz',rating:4.9,rev:67,badge:"hot",img:"https://images.unsplash.com/photo-1547394765-185e1e68f34e?w=500&q=80"},
+  {id:11,brand:"Acer",name:"Acer Aspire 5 Lite",cat:"student",price:34999,orig:39999,ram:"8GB",storage:"512GB SSD",cpu:"Intel Core i5",display:'15.6" FHD',rating:4.3,rev:568,badge:"sale",img:"https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?w=500&q=80"},
+  {id:12,brand:"Dell",name:"Dell Alienware m18",cat:"gaming",price:219999,orig:249999,ram:"32GB",storage:"1TB SSD",cpu:"Intel Core i9 HX",display:'18" QHD 480Hz',rating:4.8,rev:44,badge:"hot",img:"https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&q=80"},
+];
+
+/* ══════════════════════════════════════
+   CART (in-memory, no localStorage needed)
+══════════════════════════════════════ */
+let CART = [];
+let WISH = [];
+
+function getCartCount(){ return CART.reduce((s,i)=>s+i.qty,0); }
+function updateBadge(){ document.getElementById('cartBadge').textContent = getCartCount(); }
+
+function addToCart(id){
+  const ex = CART.find(i=>i.id===id);
+  if(ex) ex.qty++; else CART.push({id,qty:1});
+  updateBadge();
+  toast('🛒 Added to cart!');
+}
+function removeFromCart(id){
+  CART = CART.filter(i=>i.id!==id);
+  updateBadge();
+  renderCart();
+}
+function changeQty(id,d){
+  const it = CART.find(i=>i.id===id);
+  if(!it) return;
+  it.qty = Math.max(1, it.qty+d);
+  updateBadge();
+  renderCart();
+}
+function toggleWish(id,btn){
+  if(WISH.includes(id)){
+    WISH = WISH.filter(x=>x!==id);
+    if(btn){ btn.classList.remove('on'); btn.textContent='♡'; }
+    toast('💔 Removed from wishlist');
+  } else {
+    WISH.push(id);
+    if(btn){ btn.classList.add('on'); btn.textContent='❤️'; }
+    toast('❤️ Added to wishlist!');
+  }
+}
+function buyNow(id){
+  addToCart(id);
+  go('checkout');
+}
+
+/* ══════════════════════════════════════
+   HELPERS
+══════════════════════════════════════ */
+function fmt(n){ return '₹'+n.toLocaleString('en-IN'); }
+function stars(r){ return '⭐'.repeat(Math.floor(r))+(r%1>=.5?'✨':''); }
+function off(p,o){ return Math.round(((o-p)/o)*100); }
+
+/* ══════════════════════════════════════
+   PRODUCT CARD HTML
+══════════════════════════════════════ */
+function pCardHTML(p,i=0){
+  const o = off(p.price,p.orig);
+  const onWish = WISH.includes(p.id);
+  return `
+  <div class="pcard" style="animation-delay:${i*0.05}s">
+    <div class="pcard-img">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      <div class="badges">
+        ${p.badge==='new'?'<span class="badge b-new">NEW</span>':''}
+        ${p.badge==='sale'?'<span class="badge b-sale">SALE</span>':''}
+        ${p.badge==='hot'?'<span class="badge b-hot">🔥 HOT</span>':''}
+      </div>
+      <button class="wish-btn ${onWish?'on':''}" onclick="toggleWish(${p.id},this)">${onWish?'❤️':'♡'}</button>
+    </div>
+    <div class="pcard-body">
+      <div class="pbrand">${p.brand}</div>
+      <div class="pname">${p.name}</div>
+      <div class="ptags">
+        <span class="ptag">${p.cpu}</span>
+        <span class="ptag">${p.ram}</span>
+        <span class="ptag">${p.storage}</span>
+        <span class="ptag">${p.display}</span>
+      </div>
+      <div class="prating">${stars(p.rating)} <span style="color:var(--muted);font-size:.72rem">(${p.rev} reviews)</span></div>
+      <div class="pprice">
+        <span class="pcurr">${fmt(p.price)}</span>
+        <span class="porig">${fmt(p.orig)}</span>
+        <span class="poff">${o}% OFF</span>
+      </div>
+      <div class="pactions">
+        <button class="btn-cart" onclick="addToCart(${p.id})">Add to Cart</button>
+        <button class="btn-buy" onclick="buyNow(${p.id})">Buy Now</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ══════════════════════════════════════
+   FEATURED (home)
+══════════════════════════════════════ */
+function renderFeatured(){
+  const el = document.getElementById('featGrid');
+  if(!el) return;
+  el.innerHTML = PRODUCTS.slice(0,8).map((p,i)=>pCardHTML(p,i)).join('');
+}
+
+/* ══════════════════════════════════════
+   SHOP PAGE
+══════════════════════════════════════ */
+function renderShop(){
+  const cats = [...document.querySelectorAll('[name="fcat"]:checked')].map(e=>e.value);
+  const brands = [...document.querySelectorAll('[name="fbrand"]:checked')].map(e=>e.value);
+  const price = document.querySelector('[name="fprice"]:checked')?.value||'all';
+  const rams = [...document.querySelectorAll('[name="fram"]:checked')].map(e=>e.value);
+  const sort = document.getElementById('sortSel')?.value||'';
+
+  let list = PRODUCTS.filter(p=>{
+    if(cats.length && !cats.includes(p.cat)) return false;
+    if(brands.length && !brands.includes(p.brand)) return false;
+    if(rams.length && !rams.includes(p.ram)) return false;
+    if(price==='u30' && p.price>=30000) return false;
+    if(price==='30-60' && (p.price<30000||p.price>60000)) return false;
+    if(price==='60-100' && (p.price<60000||p.price>100000)) return false;
+    if(price==='a100' && p.price<=100000) return false;
+    return true;
+  });
+  if(sort==='asc') list.sort((a,b)=>a.price-b.price);
+  else if(sort==='desc') list.sort((a,b)=>b.price-a.price);
+  else if(sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+
+  const rc = document.getElementById('resCount');
+  if(rc) rc.textContent = `Showing ${list.length} of ${PRODUCTS.length} products`;
+
+  const grid = document.getElementById('shopGrid');
+  if(!grid) return;
+  if(!list.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)"><div style="font-size:3rem;margin-bottom:1rem">🔍</div><p>No laptops match your filters.</p><button class="btn-primary btn-sm" style="margin-top:1rem" onclick="clearFilters()">Clear Filters</button></div>`;
+    return;
+  }
+  grid.innerHTML = list.map((p,i)=>pCardHTML(p,i)).join('');
+}
+
+function clearFilters(){
+  document.querySelectorAll('[name="fcat"],[name="fbrand"],[name="fram"]').forEach(e=>e.checked=false);
+  const all=document.querySelector('[name="fprice"][value="all"]');
+  if(all) all.checked=true;
+  renderShop();
+}
+
+/* ══════════════════════════════════════
+   CART PAGE
+══════════════════════════════════════ */
+function renderCart(){
+  const listEl = document.getElementById('cartList');
+  const sumEl = document.getElementById('cartSummary');
+  if(!listEl) return;
+  updateBadge();
+
+  if(!CART.length){
+    listEl.innerHTML=`<div class="cart-empty"><div style="font-size:4rem;margin-bottom:1rem">🛒</div><p>Your cart is empty! Let's find you a great laptop.</p><button class="btn-primary" onclick="go('shop')">Shop Now</button></div>`;
+    if(sumEl) sumEl.innerHTML='';
+    return;
+  }
+
+  listEl.innerHTML = CART.map(ci=>{
+    const p = PRODUCTS.find(x=>x.id===ci.id); if(!p) return '';
+    return `<div class="citem">
+      <img src="${p.img}" alt="${p.name}"/>
+      <div class="citem-info">
+        <h4>${p.brand} ${p.name}</h4>
+        <p>${p.cpu} · ${p.ram} · ${p.storage}</p>
+        <div class="qty-ctrl">
+          <button onclick="changeQty(${p.id},-1)">−</button>
+          <span>${ci.qty}</span>
+          <button onclick="changeQty(${p.id},1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5rem">
+        <div class="citem-price">${fmt(p.price*ci.qty)}</div>
+        <button class="rm-btn" onclick="removeFromCart(${p.id})">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const sub = CART.reduce((s,ci)=>{ const p=PRODUCTS.find(x=>x.id===ci.id); return s+(p?p.price*ci.qty:0); },0);
+  const ship = sub>=20000?0:499;
+  const gst = Math.round(sub*.18);
+  const total = sub+ship+gst;
+
+  if(sumEl) sumEl.innerHTML=`
+    <div class="summary-box">
+      <h3>Order Summary</h3>
+      <div class="srow"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+      <div class="srow"><span>Shipping</span><span>${ship===0?'<span style="color:var(--success)">FREE</span>':fmt(ship)}</span></div>
+      <div class="srow"><span>GST (18%)</span><span>${fmt(gst)}</span></div>
+      <div class="coupon-row">
+        <input type="text" placeholder="Coupon code" id="cpnInput"/>
+        <button onclick="applyCpn()">Apply</button>
+      </div>
+      <div class="srow tot"><span>Total</span><span>${fmt(total)}</span></div>
+      <button class="btn-primary w100" style="margin-top:1.3rem" onclick="go('checkout')">Proceed to Checkout →</button>
+      <button class="btn-outline w100" style="margin-top:.6rem" onclick="go('shop')">Continue Shopping</button>
+    </div>`;
+}
+
+function applyCpn(){
+  const v=(document.getElementById('cpnInput')?.value||'').trim().toUpperCase();
+  if(v==='SHIVAM10') toast('🎉 10% discount applied!');
+  else if(v==='FIRST50') toast('🎉 ₹50 off on first order!');
+  else toast('❌ Invalid coupon code');
+}
+
+/* ══════════════════════════════════════
+   CHECKOUT PAGE
+══════════════════════════════════════ */
+function renderCheckout(){
+  const itemsEl=document.getElementById('coItems');
+  const totEl=document.getElementById('coTotals');
+  if(!itemsEl) return;
+  updateBadge();
+
+  if(!CART.length){
+    itemsEl.innerHTML='<p style="color:var(--muted);font-size:.88rem">No items in cart. <a onclick="go(\'shop\')" style="color:var(--accent);cursor:pointer">Go to shop</a></p>';
+    if(totEl) totEl.innerHTML='';
+    return;
+  }
+
+  itemsEl.innerHTML = CART.map(ci=>{
+    const p=PRODUCTS.find(x=>x.id===ci.id); if(!p) return '';
+    return `<div class="co-item">
+      <img src="${p.img}" alt="${p.name}"/>
+      <div style="flex:1"><div class="co-item-name">${p.brand} ${p.name}</div><div class="co-item-qty">Qty: ${ci.qty}</div></div>
+      <div class="co-item-price">${fmt(p.price*ci.qty)}</div>
+    </div>`;
+  }).join('');
+
+  const sub=CART.reduce((s,ci)=>{const p=PRODUCTS.find(x=>x.id===ci.id);return s+(p?p.price*ci.qty:0);},0);
+  const ship=sub>=20000?0:499;
+  const gst=Math.round(sub*.18);
+  const total=sub+ship+gst;
+
+  if(totEl) totEl.innerHTML=`
+    <div class="srow" style="border-top:1px solid var(--border);padding-top:.6rem"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+    <div class="srow"><span>Shipping</span><span>${ship===0?'FREE':fmt(ship)}</span></div>
+    <div class="srow"><span>GST (18%)</span><span>${fmt(gst)}</span></div>
+    <div class="srow tot"><span>Total</span><span>${fmt(total)}</span></div>`;
+}
+
+function placeOrder(e){
+  e.preventDefault();
+  const modal=document.getElementById('orderModal');
+  const num=document.getElementById('ordNum');
+  if(num) num.textContent='Order #SLC'+Date.now().toString().slice(-6);
+  if(modal) modal.classList.add('show');
+}
+function afterOrder(){
+  CART=[];
+  updateBadge();
+  document.getElementById('orderModal').classList.remove('show');
+  go('home');
+}
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+function go(pg){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+pg)?.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('act'));
+  const nl=document.getElementById('nl-'+pg);
+  if(nl) nl.classList.add('act');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // render content
+  if(pg==='shop') renderShop();
+  if(pg==='cart') renderCart();
+  if(pg==='checkout') renderCheckout();
+}
+
+function filterAndGo(cat){
+  go('shop');
+  setTimeout(()=>{
+    document.querySelectorAll('[name="fcat"]').forEach(e=>{ e.checked = e.value===cat; });
+    renderShop();
+  },50);
+}
+
+function toggleMob(){
+  document.getElementById('mobMenu')?.classList.toggle('open');
+}
+
+/* ══════════════════════════════════════
+   AUTH
+══════════════════════════════════════ */
+function showReg(){ document.getElementById('loginBox').style.display='none'; document.getElementById('regBox').style.display='block'; }
+function showLogin(){ document.getElementById('regBox').style.display='none'; document.getElementById('loginBox').style.display='block'; }
+function doLogin(e){ e.preventDefault(); toast('✅ Signed in successfully!'); setTimeout(()=>go('home'),1100); }
+function doReg(e){ e.preventDefault(); toast('🎉 Account created! Welcome!'); setTimeout(()=>go('home'),1100); }
+function guestGo(){ toast('👋 Continuing as guest...'); setTimeout(()=>go('shop'),900); }
+
+/* ══════════════════════════════════════
+   MISC
+══════════════════════════════════════ */
+function nlSub(e){
+  e.preventDefault();
+  document.getElementById('nlMsg').textContent='✅ Subscribed! Watch your inbox for deals.';
+  e.target.reset();
+  setTimeout(()=>document.getElementById('nlMsg').textContent='',4000);
+}
+function sendMsg(e){ e.preventDefault(); toast("✅ Message sent! We'll reply within 24 hours."); e.target.reset(); }
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav')?.classList.toggle('scrolled',window.scrollY>30);
+});
+
+// Init
+renderFeatured();
+updateBadge();
+</script>
+</body>
+</html>

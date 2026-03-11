@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Shivam Laptop Center</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">⚡</span><span>Shivam<b>Laptop</b>Center</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a><a href="products.html">Shop</a>
+      <a href="about.html">About</a><a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="cart.html" class="icon-btn cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+      <a href="login.html" class="btn-login">Sign In</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="products.html">Shop</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<div class="page-hero small-hero"><h1>Get In Touch</h1><p>We'd love to hear from you!</p></div>
+
+<section class="section contact-section">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Contact Details</h2>
+      <div class="contact-item"><span>📍</span><div><strong>Address</strong><p>Shop No. 12, Tech Market, Kharar, Punjab 140301</p></div></div>
+      <div class="contact-item"><span>📞</span><div><strong>Phone</strong><p>+91 98765 43210</p></div></div>
+      <div class="contact-item"><span>✉️</span><div><strong>Email</strong><p>info@shivamlaptopcenter.in</p></div></div>
+      <div class="contact-item"><span>🕐</span><div><strong>Business Hours</strong><p>Mon–Sat: 10AM – 8PM</p></div></div>
+      <div class="map-embed">
+        <iframe src="https://maps.google.com/maps?q=Kharar,Punjab&output=embed" width="100%" height="250" style="border:0;border-radius:12px;" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h2>Send a Message</h2>
+      <form onsubmit="sendMessage(event)">
+        <div class="form-group"><label>Name</label><input type="text" placeholder="Your Name" required/></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com" required/></div>
+        <div class="form-group"><label>Subject</label>
+          <select>
+            <option>Product Enquiry</option>
+            <option>Order Status</option>
+            <option>Service Request</option>
+            <option>Return / Refund</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Write your message here..." required></textarea></div>
+        <button type="submit" class="btn-primary full-btn">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom" style="padding:2rem 1rem;">
+    <p>© 2026 Shivam Laptop Center. All rights reserved.</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+function sendMessage(e) {
+  e.preventDefault();
+  showToast('✅ Message sent! We\'ll reply within 24 hours.');
+  e.target.reset();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop – Shivam Laptop Center</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">⚡</span><span>Shivam<b>Laptop</b>Center</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="search.html" class="icon-btn">🔍</a>
+      <a href="wishlist.html" class="icon-btn">♡</a>
+      <a href="cart.html" class="icon-btn cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+      <a href="login.html" class="btn-login">Sign In</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="products.html">Shop</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="cart.html">Cart 🛒</a><a href="login.html">Sign In</a>
+  </div>
+</header>
+
+<div class="page-hero small-hero">
+  <h1>Our Laptop Collection</h1>
+  <p>Premium laptops from the world's best brands</p>
+</div>
+
+<section class="shop-layout">
+  <!-- Sidebar Filters -->
+  <aside class="filter-sidebar">
+    <h3>Filters</h3>
+
+    <div class="filter-group">
+      <h4>Category</h4>
+      <label><input type="checkbox" name="cat" value="gaming" onchange="applyFilters()"> Gaming</label>
+      <label><input type="checkbox" name="cat" value="business" onchange="applyFilters()"> Business</label>
+      <label><input type="checkbox" name="cat" value="student" onchange="applyFilters()"> Student</label>
+      <label><input type="checkbox" name="cat" value="creator" onchange="applyFilters()"> Creator</label>
+    </div>
+
+    <div class="filter-group">
+      <h4>Brand</h4>
+      <label><input type="checkbox" name="brand" value="Dell" onchange="applyFilters()"> Dell</label>
+      <label><input type="checkbox" name="brand" value="HP" onchange="applyFilters()"> HP</label>
+      <label><input type="checkbox" name="brand" value="Lenovo" onchange="applyFilters()"> Lenovo</label>
+      <label><input type="checkbox" name="brand" value="Apple" onchange="applyFilters()"> Apple</label>
+      <label><input type="checkbox" name="brand" value="Asus" onchange="applyFilters()"> Asus</label>
+      <label><input type="checkbox" name="brand" value="Acer" onchange="applyFilters()"> Acer</label>
+    </div>
+
+    <div class="filter-group">
+      <h4>Price Range</h4>
+      <label><input type="radio" name="price" value="all" onchange="applyFilters()" checked> All</label>
+      <label><input type="radio" name="price" value="under30" onchange="applyFilters()"> Under ₹30,000</label>
+      <label><input type="radio" name="price" value="30-60" onchange="applyFilters()"> ₹30,000 – ₹60,000</label>
+      <label><input type="radio" name="price" value="60-100" onchange="applyFilters()"> ₹60,000 – ₹1,00,000</label>
+      <label><input type="radio" name="price" value="above100" onchange="applyFilters()"> Above ₹1,00,000</label>
+    </div>
+
+    <div class="filter-group">
+      <h4>RAM</h4>
+      <label><input type="checkbox" name="ram" value="8GB" onchange="applyFilters()"> 8 GB</label>
+      <label><input type="checkbox" name="ram" value="16GB" onchange="applyFilters()"> 16 GB</label>
+      <label><input type="checkbox" name="ram" value="32GB" onchange="applyFilters()"> 32 GB</label>
+    </div>
+
+    <button class="btn-primary full-btn" onclick="clearFilters()">Clear Filters</button>
+  </aside>
+
+  <!-- Products Area -->
+  <div class="products-area">
+    <div class="products-toolbar">
+      <span id="resultCount">Showing all products</span>
+      <select id="sortSelect" onchange="applyFilters()">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="newest">Newest</option>
+      </select>
+    </div>
+    <div class="products-grid" id="shopGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom" style="padding:2rem 1rem;">
+    <p>© 2026 Shivam Laptop Center. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  renderShopPage();
+</script>
+</body>
+</html>
